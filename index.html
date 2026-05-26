@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garage Pro | v5.1 Platinum Edition</title>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <style>
+    /* --- CORE SYSTEM VARIABLES & GRADIENTS --- */
+    :root {
+      --primary: #4f46e5;
+      /* Premium Indigo */
+      --primary-hover: #4338ca;
+      --accent: #ec4899;
+      /* Smooth Pink */
+      /* Light Mode Gradient Theme */
+      --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #e1e9f0 100%);
+      --nav-bg: rgba(255, 255, 255, 0.9);
+      --card: #ffffff;
+      --text: #1f2937;
+      --text-muted: #6b7280;
+      --border: rgba(0, 0, 0, 0.08);
+      --danger: #ef4444;
+      --success: #10b981;
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --radius: 16px;
+      --radius-sm: 8px;
+    }
+
+    .dark-mode {
+      /* Dark Mode Gradient Theme */
+      --bg-gradient: linear-gradient(135deg, #111827 0%, #111e3b 100%);
+      --nav-bg: rgba(30, 41, 59, 0.9);
+      --card: #1e293b;
+      --text: #f9fafb;
+      --text-muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    }
+
+    [x-cloak] {
+      display: none !important;
+    }
+
+    /* --- BASE BODY & CENTERING --- */
+    body {
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: 'Inter', -apple-system, system-ui, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    /* --- PREMIUM STICKY NAVIGATION --- */
+    nav {
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      padding: 0.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-brand {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .nav-brand span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .nav-btn:hover {
+      background: rgba(79, 70, 229, 0.1);
+      color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+    }
+
+    .nav-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* --- CENTERED MAIN LAYOUT --- */
+    .container {
+      flex: 1;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .view-content-wrapper {
+      width: 100%;
+    }
+
+    /* Center headers */
+    h1,
+    h2 {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2.5rem;
+      align-items: start;
+      width: 100%;
+    }
+
+    @media (max-width: 900px) {
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* --- SIDEBAR CARDS --- */
+    .sidebar-card {
+      background: var(--card);
+      padding: 2rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 100px;
+    }
+
+    /* --- GRID VIEW --- */
+    .car-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.5rem;
+      width: 100%;
+    }
+
+    .grid-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+
+    .grid-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+
+    .grid-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid-card-body {
+      padding: 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .status-available {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+    }
+
+    .status-hot {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--danger);
+    }
+
+    /* --- LIST VIEW --- */
+    .car-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      width: 100%;
+    }
+
+    .list-row {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 15px 20px;
+      box-shadow: var(--shadow-md);
+      transition: all 0.2s ease;
+    }
+
+    .list-row:hover {
+      border-color: var(--primary);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+    }
+
+    .list-row img {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      margin-right: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .list-row-info {
+      flex: 1;
+    }
+
+    /* --- DEDICATED SYSTEM LOGS UI (CENTERED CONSOLE) --- */
+    .logs-wrapper {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .terminal-box {
+      background: #0f172a;
+      border-radius: var(--radius);
+      border: 1px solid #334155;
+      overflow: hidden;
+      font-family: 'Fira Code', 'Monaco', monospace;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .terminal-header {
+      background: #1e293b;
+      padding: 14px 20px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+    }
+
+    .terminal-header .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .terminal-header span {
+      color: #94a3b8;
+      font-weight: bold;
+      margin-left: 10px;
+      font-size: 0.9rem;
+    }
+
+    .terminal-body {
+      padding: 25px;
+      color: #38bdf8;
+      max-height: 500px;
+      overflow-y: auto;
+      line-height: 1.5;
+    }
+
+    .log-entry {
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 8px;
+    }
+
+    .log-time {
+      color: #64748b;
+      margin-right: 10px;
+    }
+
+    .log-user {
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* --- CENTERED AUTH SCREEN --- */
+    .centered-security-wrapper {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 2rem;
+    }
+
+    .login-card {
+      background: var(--card);
+      padding: 3rem;
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 380px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    /* --- IMPROVED UI INPUTS --- */
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-gradient);
+      color: var(--text);
+      margin-bottom: 15px;
+      box-sizing: border-box;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    }
+
+    .search-container {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .search-bar {
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      outline: none;
+      transition: 0.2s;
+      font-size: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-bar:focus {
+      border-color: var(--primary);
+      box-shadow: 0 5px 15px rgba(79, 70, 229, 0.1);
+    }
+
+    /* --- IMPROVED FUNCTIONAL BUTTONS --- */
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: inherit;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Primary (Filled) Button */
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(79, 70, 229, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 2px 5px rgba(79, 70, 229, 0.2);
+    }
+
+    /* Outline/Ghost Button */
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-muted);
+      background: rgba(107, 114, 128, 0.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline:active {
+      transform: translateY(1px) scale(0.99);
+      background: rgba(107, 114, 128, 0.1);
+    }
+
+    .btn-outline.is-wishlisted {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(236, 72, 153, 0.03);
+    }
+
+    .btn-outline.is-wishlisted:hover {
+      background: rgba(236, 72, 153, 0.08);
+      border-color: var(--accent);
+    }
+
+    /* Wishlisted State */
+    .btn-wished {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 4px 10px rgba(236, 72, 153, 0.2);
+    }
+
+    .btn-wished:hover {
+      background: #d92e7f;
+      transform: translateY(-2px);
+    }
+
+    .btn-wished:active {
+      transform: translateY(1px);
+    }
+
+    /* Danger Button */
+    .btn-danger-outline {
+      color: var(--danger);
+      border: 2px solid rgba(239, 68, 68, 0.3);
+      background: transparent;
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--danger);
+      color: white;
+      border-color: var(--danger);
+      transform: translateY(-1px);
+    }
+
+    .btn-danger-outline:active {
+      transform: translateY(1px);
+    }
+
+    /* Icon-only Button */
+    .btn-icon {
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(100, 116, 139, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .btn-icon:hover {
+      background: rgba(100, 116, 139, 0.1);
+      border-color: var(--text-muted);
+      color: var(--text);
+      transform: translateY(-2px);
+    }
+
+    .btn-icon:active {
+      transform: translateY(1px);
+    }
+
+    .btn-icon-danger:hover {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* --- UI COMPONENT STYLING --- */
+    .view-toggle {
+      background: var(--border);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .vt-btn {
+      padding: 6px 14px;
+      border: none;
+      background: transparent;
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+
+    .vt-btn:hover {
+      color: var(--text);
+    }
+
+    .vt-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .buyer-badge {
+      background: var(--primary);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      margin-right: 5px;
+      margin-bottom: 5px;
+      display: inline-block;
+    }
+
+    /* Centered message if wishlist empty */
+    .empty-state {
+      text-align: center;
+      padding: 4rem;
+      color: var(--text-muted);
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 2px dashed var(--border);
+      width: 100%;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+
+<body x-data="garageApp()" x-init="init()" :class="darkMode ? 'dark-mode' : ''">
+
+  <div class="centered-security-wrapper" x-show="!user" x-cloak>
+    <div class="login-card">
+      <h2 style="margin-top:0; font-size: 2.2rem;">Garage<span>Pro</span></h2>
+      <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1rem;">Authorized Personnel Only</p>
+      <input type="text" x-model="loginName" placeholder="Username (e.g. j Jordan)">
+      <input type="password" x-model="loginPass" placeholder="Admin Password (Hint: 12345678)">
+      <button class="btn btn-primary btn-block" @click="login()">Access Secure Terminal</button>
+      <p x-show="error" x-text="error" style="color: var(--danger); font-size: 0.85rem; margin-top: 1.2rem; background: rgba(239,68,68,0.1); padding: 10px; border-radius: 8px;"></p>
+    </div>
+  </div>
+
+  <div x-show="user" x-cloak style="display: flex; flex-direction: column; flex: 1;">
+
+    <nav>
+      <div class="nav-brand">GP<span>.</span></div>
+      <div class="nav-links">
+        <button class="nav-btn" :class="tab === 'inventory' ? 'active' : ''" @click="switchTab('inventory')">Dashboard</button>
+        <button x-show="user !== 'admin'" class="nav-btn" :class="tab === 'favs' ? 'active' : ''" @click="switchTab('favs')">My Wishlist</button>
+        <button x-show="user === 'admin'" class="nav-btn" :class="tab === 'activity' ? 'active' : ''" @click="switchTab('activity')">System Logs</button>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn-icon" @click="toggleTheme()" title="Toggle Dark Mode">🌓</button>
+        <button class="btn btn-outline" style="padding: 10px 18px;" @click="logout()">Sign Out</button>
+      </div>
+    </nav>
+
+    <div class="container" :class="(user === 'admin' && tab === 'inventory') ? 'admin-layout' : ''">
+
+      <aside class="sidebar-card" x-show="user === 'admin' && tab === 'inventory'">
+        <h3 style="margin: 0 0 1.2rem 0; font-weight: 800;">Catalog Vehicle</h3>
+        <input type="text" x-model="form.brand" placeholder="Model (e.g. Porsche GT4 RS)">
+        <input type="text" x-model="form.year" placeholder="Year">
+        <input type="text" x-model="form.image" placeholder="Image URL">
+        <button class="btn btn-primary btn-block" @click="addCar()">💾 Commit to DB</button>
+
+        <div style="margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--border);">
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">System Diagnostics</p>
+          <button class="btn btn-danger-outline btn-block" @click="resetData()">Factory Reset DB</button>
+        </div>
+      </aside>
+
+      <main class="view-content-wrapper">
+
+        <div x-show="tab === 'inventory'">
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; gap: 1rem;">
+            <div>
+              <h1 style="margin: 0; font-size: 2.2rem; font-weight: 800;">Live Asset Network</h1>
+              <p style="margin: 5px 0 0 0; color: var(--text-muted); font-size: 1rem;">
+                Monitoring <strong style="color: var(--primary)" x-text="filteredCars.length"></strong> premium units.
+              </p>
+            </div>
+
+            <div class="view-toggle">
+              <button class="vt-btn" :class="viewMode === 'grid' ? 'active' : ''" @click="viewMode = 'grid'">Grid View</button>
+              <button class="vt-btn" :class="viewMode === 'list' ? 'active' : ''" @click="viewMode = 'list'">List View</button>
+            </div>
+          </div>
+
+          <div class="search-container">
+            <input type="text" class="search-bar" x-model="searchQuery" placeholder="🔍 Type model or year to filter instantly...">
+          </div>
+
+          <div x-show="viewMode === 'grid'" class="car-grid" x-cloak>
+            <template x-for="car in filteredCars" :key="car.id">
+              <div class="grid-card">
+                <img :src="car.image" loading="lazy">
+                <div class="grid-card-body">
+                  <div>
+                    <span class="status-pill" :class="car.likes.length > 2 ? 'status-hot' : 'status-available'" x-text="car.likes.length > 2 ? '🔥 Hot Ticket' : 'Available'"></span>
+                    <h3 style="margin: 0 0 5px 0; font-weight: 800; font-size: 1.3rem;" x-text="car.brand"></h3>
+                    <p style="margin: 0 0 1.2rem 0; color: var(--text-muted); font-size: 1rem;" x-text="car.year"></p>
+                  </div>
+
+                  <div style="display: flex; flex-direction: column; gap: 10px; margin-top: auto;">
+                    <template x-if="user === 'admin'">
+                      <div style="display: grid; grid-template-columns: 1fr auto auto; gap: 8px; width: 100%;">
+                        <button class="btn btn-outline" style="font-size: 0.85rem; padding: 10px;" @click="inspectId = (inspectId === car.id ? null : car.id)">
+                          👤 Inquiries (<span x-text="car.likes.length"></span>)
+                        </button>
+                        <button class="btn-icon" @click="editId = (editId === car.id ? null : car.id)" title="Edit Details">✏️</button>
+                        <button class="btn-icon btn-icon-danger" style="color: var(--danger)" @click="deleteCar(car.id)" title="Purge Record">🗑️</button>
+                      </div>
+                    </template>
+
+                    <template x-if="user !== 'admin'">
+                      <button class="btn btn-block" :class="car.likes.includes(user) ? 'btn-wished' : 'btn-outline'" @click="toggleLike(car.id)">
+                        <span x-text="car.likes.includes(user) ? '❤️ Saved to Wishlist' : '🤍 Express Interest'"></span>
+                      </button>
+                    </template>
+                  </div>
+                </div>
+
+                <div x-show="inspectId === car.id && user === 'admin'" style="padding: 1.2rem; background: var(--bg-gradient); border-top: 1px solid var(--border);" x-transition>
+                  <strong style="display: block; margin-bottom: 10px; font-size: 0.9rem;">Validated Lead Database:</strong>
+                  <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+                    <template x-for="buyer in car.likes" :key="buyer">
+                      <span class="buyer-badge" x-text="buyer"></span>
+                    </template>
+                  </div>
+                  <span x-show="car.likes.length === 0" style="color: var(--text-muted); font-size: 0.9rem;">No validated leads captured for this unit.</span>
+                </div>
+
+                <div x-show="editId === car.id && user === 'admin'" style="padding: 1.2rem; background: var(--bg-gradient); border-top: 1px solid var(--border);" x-transition>
+                  <input type="text" x-model="car.brand" placeholder="Model Name">
+                  <input type="text" x-model="car.year" placeholder="Year">
+                  <input type="text" x-model="car.image" placeholder="Image URL">
+                  <button class="btn btn-primary btn-block" @click="saveEdits()">💾 Apply Changes</button>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <div x-show="viewMode === 'list'" class="car-list" x-cloak>
+            <template x-for="car in filteredCars" :key="car.id">
+              <div style="display: flex; flex-direction: column;">
+                <div class="list-row">
+                  <img :src="car.image" loading="lazy">
+                  <div class="list-row-info">
+                    <span class="status-pill status-hot" x-show="car.likes.length > 2" x-text="'🔥 High Interest'"></span>
+                    <h3 style="margin: 0 0 5px 0; font-weight: 800; font-size: 1.2rem;" x-text="car.brand"></h3>
+                    <p style="margin: 0; color: var(--text-muted); font-size: 0.95rem;" x-text="car.year"></p>
+                  </div>
+
+                  <div style="display: flex; gap: 10px; align-items: center;">
+                    <template x-if="user === 'admin'">
+                      <div style="display: flex; gap: 10px; align-items: center;">
+                        <button class="btn btn-outline" @click="inspectId = (inspectId === car.id ? null : car.id)">👤 Valid Leads: <strong style="color:var(--primary)" x-text="car.likes.length"></strong></button>
+                        <button class="btn-icon" @click="editId = (editId === car.id ? null : car.id)">✏️</button>
+                        <button class="btn-icon btn-icon-danger" @click="deleteCar(car.id)">🗑️</button>
+                      </div>
+                    </template>
+                    <template x-if="user !== 'admin'">
+                      <button class="btn-icon" :class="car.likes.includes(user) ? 'btn-wished' : ''" style="padding:12px;" @click="toggleLike(car.id)">
+                        <span x-text="car.likes.includes(user) ? '❤️' : '🤍'"></span>
+                      </button>
+                    </template>
+                  </div>
+                </div>
+
+                <div x-show="inspectId === car.id && user === 'admin'" style="padding: 1rem 1.2rem; background: var(--bg-gradient); border: 1px solid var(--border); border-top: none; border-radius: 0 0 16px 16px; margin-top: -5px; margin-bottom: 5px;" x-transition>
+                  <strong style="margin-right: 10px; font-size: 0.9rem;">Captured Leads:</strong>
+                  <div style="display: inline-flex; flex-wrap: wrap; gap: 5px; vertical-align: middle;">
+                    <template x-for="buyer in car.likes" :key="buyer">
+                      <span class="buyer-badge" x-text="buyer"></span>
+                    </template>
+                  </div>
+                </div>
+                <div x-show="editId === car.id && user === 'admin'" style="padding: 1rem 1.2rem; background: var(--bg-gradient); border: 1px solid var(--border); border-top: none; border-radius: 0 0 16px 16px; margin-top: -5px; margin-bottom: 5px; display: flex; gap: 10px;" x-transition>
+                  <input type="text" x-model="car.brand" style="margin:0" placeholder="Model">
+                  <input type="text" x-model="car.year" style="margin:0; width: 120px;" placeholder="Year">
+                  <button class="btn btn-primary" @click="saveEdits()">Apply</button>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <div class="empty-state" x-show="searchQuery.trim() !== '' && filteredCars.length === 0" x-cloak x-transition>
+            <h2 style="font-size: 4rem; margin:0 0 10px 0; color: var(--border)">🔍</h2>
+            <h2 style="color: var(--text); font-weight: 800;">No Matches Found</h2>
+            <p style="font-size: 1rem;">No asset matching "<span x-text="searchQuery" style="color: var(--primary); font-weight: 600;"></span>" was located within the active database sequence.</p>
+          </div>
+
+        </div>
+
+        <div x-show="tab === 'activity' && user === 'admin'" class="logs-wrapper" x-cloak x-transition>
+          <h1 style="margin-bottom: 2rem; font-weight: 800; font-size: 2rem;">GP Security Manifest</h1>
+          <div class="terminal-box">
+            <div class="terminal-header">
+              <div class="dot" style="background: #ef4444" title="Security Active"></div>
+              <div class="dot" style="background: #eab308" title="Load: Normal"></div>
+              <div class="dot" style="background: #22c55e" title="Systems: Online"></div>
+              <span style="letter-spacing: 0.5px; opacity: 0.8">SYSTEM_ACCESS_MANIFEST v5.1</span>
+            </div>
+            <div class="terminal-body" x-init="$el.scrollTop = $el.scrollHeight">
+              <template x-for="log in history" :key="log.time">
+                <div class="log-entry">
+                  <span class="log-time" x-text="'[' + log.date + ' ' + log.time + ']'"></span>
+                  <span>GP.SEC INIT: Connection established by <span class="log-user" x-text="'USER::{' + log.name + '}'"></span>. Status: Validated.</span>
+                </div>
+              </template>
+              <div x-show="history.length === 0" style="color: #64748b; font-style: italic; text-align: center;">> Listening for GP.SEC handshake protocols...</div>
+              <div style="color: var(--success); opacity: 0.5; font-size: 0.8rem; margin-top: 15px; border-top: 1px solid #1e293b; padding-top: 10px;">> Connection status: STABLE. Ready for commands. _</div>
+            </div>
+          </div>
+        </div>
+
+        <div x-show="tab === 'favs'" x-cloak x-transition>
+          <h1 style="margin-bottom: 2.5rem; font-weight: 800; font-size: 2rem;">My Personal Showroom</h1>
+
+          <div class="car-grid" x-show="wishlistedCars.length > 0">
+            <template x-for="car in wishlistedCars" :key="car.id">
+              <div class="grid-card">
+                <img :src="car.image" loading="lazy">
+                <div class="grid-card-body">
+                  <div>
+                    <h3 style="margin: 0 0 5px 0; font-weight: 800; font-size: 1.3rem;" x-text="car.brand"></h3>
+                    <p style="margin: 0 0 1.2rem 0; color: var(--text-muted); font-size: 1rem;" x-text="car.year"></p>
+                  </div>
+                  <button class="btn btn-danger-outline btn-block" @click="toggleLike(car.id)">❌ Purge from Collection</button>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <div class="empty-state" x-show="wishlistedCars.length === 0" x-cloak x-transition>
+            <h2 style="font-size: 5rem; margin:0 0 10px 0;">❤️</h2>
+            <h2 style="color: var(--text); font-weight: 800;">Your Collection is Empty</h2>
+            <p style="font-size: 1.1rem; max-width: 500px; margin: 0 auto;">Venture through the Live Asset Network dashboard and select the heart icon (🤍 Express Interest) on units you'd like to reserve here.</p>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function garageApp() {
+      return {
+        // Unique Version DB keys to ensure stability
+        DB_KEY: 'gp_v51_core',
+        AUTH_KEY: 'gp_v51_user',
+        LOG_KEY: 'gp_v51_logs',
+        THEME_KEY: 'gp_v51_dark',
+        VIEW_KEY: 'gp_v51_view',
+        // Session State
+        user: null,
+        tab: 'inventory',
+        viewMode: 'grid',
+        darkMode: false,
+        cars: [],
+        history: [],
+        // Form & Interaction States
+        loginName: '',
+        loginPass: '',
+        error: '',
+        searchQuery: '',
+        form: {
+          brand: '',
+          year: '',
+          image: ''
+        },
+        inspectId: null, // Track by unique mathematical ID, not shifting Index
+        editId: null, // Track by unique mathematical ID, not shifting Index
+        init() {
+          // Load Session & Preferences
+          this.user = localStorage.getItem(this.AUTH_KEY);
+          this.darkMode = JSON.parse(localStorage.getItem(this.THEME_KEY)) || false;
+          this.viewMode = localStorage.getItem(this.VIEW_KEY) || 'grid';
+          this.history = JSON.parse(localStorage.getItem(this.LOG_KEY)) || [];
+          // Load Core Database
+          const stored = localStorage.getItem(this.DB_KEY);
+          if (stored && JSON.parse(stored).length > 0) {
+            this.cars = JSON.parse(stored);
+          } else {
+            this.loadDefaults(); // Load unique defaults if fresh install
+          }
+          this.$watch('viewMode', val => localStorage.setItem(this.VIEW_KEY, val));
+        },
+        // live computational properties
+        getFilteredCars(targetList) {
+          if (this.searchQuery.trim() === '') return targetList;
+          const query = this.searchQuery.toLowerCase();
+          return targetList.filter(car =>
+            car.brand.toLowerCase().includes(query) ||
+            car.year.toLowerCase().includes(query)
+          );
+        },
+        get filteredCars() {
+          return this.getFilteredCars(this.cars);
+        },
+        get wishlistedCars() {
+          // Filter then computational search for user experience in that tab
+          const wished = this.cars.filter(c => c.likes && c.likes.includes(this.user));
+          return this.getFilteredCars(wished);
+        },
+        loadDefaults() {
+          // Hardcoded Mathematical IDs prevent rendering conflicts during shifts
+          this.cars = [{
+              id: 1001,
+              brand: 'Porsche 911 GT3 RS',
+              year: '2024',
+              image: 'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=700',
+              likes: ['j Jordan', 'alex']
+            },
+            {
+              id: 1002,
+              brand: 'Ferrari 296 GTB Assetto',
+              year: '2025',
+              image: 'https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=700',
+              likes: ['jordan']
+            },
+            {
+              id: 1003,
+              brand: 'Lamborghini Revuelto V12',
+              year: '2024',
+              image: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=700',
+              likes: ['mike', 'j Jordan', 'alex']
+            },
+            {
+              id: 1004,
+              brand: 'McLaren 750S Spider',
+              year: '2025',
+              image: 'https://images.unsplash.com/photo-1621135802920-133df287f2a7?w=700',
+              likes: []
+            },
+            {
+              id: 1005,
+              brand: 'Bugatti Chiron Super Sport',
+              year: '2024',
+              image: 'https://images.unsplash.com/photo-1600706432502-77a0e2e327fc?w=700',
+              likes: ['j Jordan']
+            }
+          ];
+          this.save();
+        },
+        login() {
+          this.error = '';
+          const name = this.loginName.trim();
+          if (!name) return;
+          if (name.toLowerCase() === 'admin' && this.loginPass !== '12345678') {
+            this.error = "ERROR:: GP.SEC protocol failed. Validation credentials incorrect.";
+            return;
+          }
+          this.user = name.toLowerCase();
+          localStorage.setItem(this.AUTH_KEY, this.user);
+          // Log security handshake in centered terminal UI format
+          const now = new Date();
+          this.history.unshift({
+            name: this.user,
+            date: now.toLocaleDateString(),
+            time: now.toLocaleTimeString()
+          });
+          if (this.history.length > 50) this.history.pop();
+          localStorage.setItem(this.LOG_KEY, JSON.stringify(this.history));
+          this.tab = 'inventory';
+        },
+        logout() {
+          this.user = null;
+          this.loginName = '';
+          this.loginPass = '';
+          this.inspectId = null;
+          this.editId = null;
+          localStorage.removeItem(this.AUTH_KEY);
+        },
+        switchTab(targetTab) {
+          this.tab = targetTab;
+          this.searchQuery = ''; // Reset computational filters upon tab entry
+          this.closeDrawers();
+        },
+        closeDrawers() {
+          this.inspectId = null;
+          this.editId = null;
+        },
+        // Core CRUD
+        addCar() {
+          if (!this.form.brand) return;
+          this.cars.push({
+            id: Date.now(), // Unique mathematical ID generation sequence
+            brand: this.form.brand,
+            year: this.form.year || '2026',
+            image: this.form.image || 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=700',
+            likes: []
+          });
+          this.save();
+          this.form = {
+            brand: '',
+            year: '',
+            image: ''
+          };
+        },
+        saveEdits() {
+          this.editId = null; // Close drawer upon save commit protocol
+          this.save();
+        },
+        deleteCar(id) {
+          if (confirm("GP.SYS:: Proceed with irrevocable purge protocol of specific asset record?")) {
+            // Filter by mathematical ID to ensure shifting indexes don't delete wrong car
+            this.cars = this.cars.filter(car => car.id !== id);
+            this.inspectId = null;
+            this.editId = null;
+            this.save();
+          }
+        },
+        toggleLike(id) {
+          if (this.user === 'admin') return;
+          // Locate distinct car asset by unique mathematical key
+          let car = this.cars.find(c => c.id === id);
+          if (!car || !car.likes) return;
+          if (car.likes.includes(this.user)) {
+            // computational logic to remove user handshake from array
+            car.likes = car.likes.filter(user => user !== this.user);
+          } else {
+            // computational logic to apply user handshake to array sequence
+            car.likes.push(this.user);
+          }
+          this.save();
+        },
+        toggleTheme() {
+          this.darkMode = !this.darkMode;
+          localStorage.setItem(this.THEME_KEY, JSON.stringify(this.darkMode));
+        },
+        resetData() {
+          if (confirm("GP.SYS:: Initialize Factory Handshake Protocol? This will wipe ALL non-default instance arrays. Continue?")) {
+            localStorage.removeItem(this.DB_KEY);
+            this.loadDefaults();
+            location.reload(); // Hard reset instance engine
+          }
+        },
+        save() {
+          localStorage.setItem(this.DB_KEY, JSON.stringify(this.cars));
+        }
+      }
+    }
+  </script>
+</body>
+
+</html>
